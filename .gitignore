@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Environments (one per install extra, see src/test_asr_backends.sh)
+.venv/
+.venvs/
+
+# Tool caches
+.cache/
+.pytest_cache/
+.ruff_cache/
+
+# Model weights and datasets, downloaded into the repo by the test script
+.model-cache/
+mlx_models/
+
+# Test logs, TTS samples, translation samples
+results/
+
+# Audio produced by `s2st run` at the repo root (sample.wav is an input and stays tracked)
+/out*.wav
+*.wav
+
+# macOS
+.DS_Store
+
+# Benchmark data (FLORES+, FLEURS, MoulSot extracts): benchmarks/data.py rebuilds it
+data/bench/

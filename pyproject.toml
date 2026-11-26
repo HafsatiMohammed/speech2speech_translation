@@ -1,0 +1,89 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "simul-s2st"
+version = "0.0.1"
+description = "Real-time speech-to-speech translation, built as a system-design study."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "soundfile>=0.12",
+    "soxr>=0.3.7",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+# One extra per ASR backend. Install only the ones you use: several of these
+# pull in incompatible versions of the same libraries (see docs/asr-backends.md).
+faster-whisper = ["faster-whisper>=1.0.3"]
+nano-parakeet = ["nano-parakeet>=0.2.0"]
+nemo = ["nemo_toolkit[asr]>=3.0", "huggingface_hub"]
+paraformer = ["funasr>=1.2.7"]
+qwen3-asr = ["transformers>=5.13", "torch"]
+qwen-asr = ["qwen-asr==0.0.6"]
+mlx-stt = ["mlx-audio; platform_system == 'Darwin'"]
+lightning-whisper-mlx = ["lightning-whisper-mlx>=0.0.10; platform_system == 'Darwin'"]
+# One extra per TTS library (see docs/tts-backends.md).
+kokoro = ["kokoro>=0.9.4", "soundfile"]
+kittentts = ["kittenml>=0.9.4,<0.10"]
+pocket-tts = ["pocket-tts>=2.0.0"]
+mms-tts = ["transformers>=4.33", "torch", "uroman"]
+mlx-tts = ["mlx-audio>=0.6.8; platform_system == 'Darwin'"]
+phonon = ["ptts>=0.4.0"]
+chattts = ["ChatTTS>=0.2.2", "requests"]  # ChatTTS imports requests without declaring it
+omnivoice = ["omnivoice>=0.2.1"]
+# habibi-tts pins torch<2.9 but not torchaudio; an unmatched torchaudio fails to load.
+habibi = ["habibi-tts>=0.1.2", "torch>=2.8,<2.9", "torchaudio>=2.8,<2.9"]
+# The HTTP clients use only the standard library; these extras are empty on purpose,
+# so the test script can give each one its own environment like every other backend.
+openai-speech = []
+drama3 = []
+minimax = []
+# Inference imports only. Irodori-TTS, its DACVAE codec and descript-audiotools are not
+# on PyPI (or must skip their dependencies); src/test_asr_backends.sh installs them with
+# --no-deps from the commits pinned there. See docs/tts-backends.md.
+irodori-tts = [
+    "torch", "torchaudio", "torchcodec", "einops", "ffmpy", "flatten-dict",
+    "importlib-resources", "julius", "pyloudnorm", "randomname", "tensorboard",
+    "huggingface_hub", "safetensors", "transformers",
+]
+# One extra per translator module (see docs/translator-backends.md). `pivot` needs none:
+# it runs inside the environment of the backends it composes.
+nllb = ["transformers>=5.6", "torch", "sentencepiece"]
+marian = ["transformers>=5.6", "torch", "sentencepiece", "sacremoses"]  # Marian input preprocessing
+prompted-lm = ["transformers>=5.6", "torch"]  # Hy-MT3 (hunyuan_v1_dense) needs >=5.6
+translategemma = ["transformers>=5.6", "torch", "torchvision", "pillow"]  # image processor
+# Not needed by any backend: the FLORES+ quality smoke test (src/mt_smoke_test.py).
+mt-eval = ["sacrebleu>=2.4"]
+# Streaming (M2): Silero VAD on ONNX Runtime, audio devices, the desktop app.
+# The Silero model file is found locally or fetched once (s2st/streaming/vad.py).
+streaming = ["onnxruntime>=1.16", "sounddevice>=0.4.6"]
+gui = ["onnxruntime>=1.16", "sounddevice>=0.4.6", "PySide6>=6.7"]
+# The M1 benchmark harness (benchmarks/): metrics, memory sampling, figures, datasets.
+bench = ["sacrebleu>=2.4", "jiwer>=3.0", "psutil>=5.9", "matplotlib>=3.8", "datasets>=3.0"]
+
+[project.scripts]
+s2st = "s2st.cli:main"
+s2st-gui = "s2st.gui.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/s2st"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not slow'"
+markers = [
+    "slow: needs real model weights or a GPU; run with `pytest -m slow`",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "ASYNC"]
