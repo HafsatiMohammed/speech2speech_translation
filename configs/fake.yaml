@@ -1,0 +1,22 @@
+# No models, no downloads. Used by CI and by every pipeline experiment.
+# The rtf / seconds_per_word knobs simulate slow models: raise them to study
+# how the system behaves when a stage cannot keep up.
+source_language: fr
+target_language: en
+
+asr:
+  name: fake
+  params:
+    words_per_second: 2.5
+    rtf: 0.0
+
+translator:
+  name: fake
+  params:
+    seconds_per_word: 0.0
+
+tts:
+  name: fake
+  params:
+    sample_rate: 24000
+    rtf: 0.0
