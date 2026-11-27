@@ -1,0 +1,17 @@
+# Darija ASR on Apple Silicon through mlx-audio. Translation and TTS are still fakes.
+#   export HF_HUB_CACHE="$PWD/.model-cache/huggingface"   # keep weights inside the repo
+#   .venvs/mlx-stt/bin/s2st run darija.wav out.wav --config configs/darija_moulsot_mlx.yaml
+source_language: ary
+target_language: en
+
+asr:
+  name: mlx_stt
+  params:
+    model: atlasia/moulsot.v0.3
+    pass_language: false   # let the model detect; "ary" is not a language it can be forced to
+
+translator:
+  name: fake
+
+tts:
+  name: fake
