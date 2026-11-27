@@ -1,0 +1,21 @@
+# Moroccan Darija TTS with the Habibi-TTS Unified checkpoint (CC-BY-NC-SA-4.0, non-commercial).
+# Zero-shot: the voice is cloned from sample.wav; reference_text is its exact transcript
+# (data/darija_ref.txt). Paths are relative to the repo root. ASR and translation are fakes.
+#   export HF_HUB_CACHE="$PWD/.model-cache/huggingface"
+#   .venvs/habibi/bin/s2st selftest --config configs/darija_habibi_unified.yaml
+source_language: ary
+target_language: ary
+
+asr:
+  name: fake
+
+translator:
+  name: fake
+
+tts:
+  name: habibi
+  params:
+    checkpoint: Unified      # or Specialized (the MAR-only model, Apache-2.0)
+    dialect: MAR
+    reference_audio: sample.wav
+    reference_text: "التلفون ديالي طاح وتهرس لي l'écran"

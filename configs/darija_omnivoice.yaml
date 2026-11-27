@@ -1,0 +1,20 @@
+# Moroccan Darija TTS with OmniVoice (language id "ary"; weights CC-BY-NC, non-commercial).
+# Zero-shot: the voice is cloned from sample.wav; reference_text is its exact transcript
+# (data/darija_ref.txt). Paths are relative to the repo root. ASR and translation are fakes.
+#   export HF_HUB_CACHE="$PWD/.model-cache/huggingface"
+#   .venvs/omnivoice/bin/s2st selftest --config configs/darija_omnivoice.yaml
+source_language: ary
+target_language: ary
+
+asr:
+  name: fake
+
+translator:
+  name: fake
+
+tts:
+  name: omnivoice
+  params:
+    device: mps
+    reference_audio: sample.wav
+    reference_text: "التلفون ديالي طاح وتهرس لي l'écran"
