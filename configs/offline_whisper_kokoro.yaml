@@ -1,0 +1,22 @@
+# Real ASR + real TTS, translation still the fake (it tags every word: "hello" -> "hello_en",
+# so the speech you hear is the tagged text). Weights stay inside the repo:
+#   python3 -m venv .venvs/example && .venvs/example/bin/pip install -e ".[faster-whisper,kokoro]"
+#   export HF_HUB_CACHE="$PWD/.model-cache/huggingface"
+#   .venvs/example/bin/s2st run input.wav out.wav --config configs/offline_whisper_kokoro.yaml
+source_language: en
+target_language: en
+
+asr:
+  name: faster_whisper
+  params:
+    model: small
+
+translator:
+  name: fake
+
+tts:
+  name: kokoro
+  params:
+    voice: af_heart     # one of Kokoro's English voices; null picks one per language
+    speed: 1.0
+    device: cpu
