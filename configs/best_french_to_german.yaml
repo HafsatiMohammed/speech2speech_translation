@@ -1,0 +1,19 @@
+# 
+source_language: fr
+target_language: de
+
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/parakeet-tdt-0.6b-v3
+    pass_language: false
+
+translator:
+  name: prompted_lm
+  params:
+    model: tencent/Hy-MT3-1.8B                 # check: docs/translator-backends.md
+
+tts:
+  name: mlx_tts
+  params:
+    language: de                               # check: param names in docs/tts-backends.md

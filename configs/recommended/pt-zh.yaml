@@ -1,0 +1,19 @@
+# Recommended pt -> zh on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-parakeet-v3 (wer 11.0), MT hy-mt3-1.8b (chrF 35.7), TTS kokoro (round-trip cer 5.3)
+#   estimated: 13.7 GB combined peak, RTF 0.12
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/pt-zh.yaml
+source_language: pt
+target_language: zh
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/parakeet-tdt-0.6b-v3
+    pass_language: false
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: kokoro
+  params:
+    device: cpu

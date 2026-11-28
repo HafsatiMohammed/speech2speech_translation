@@ -1,0 +1,20 @@
+# Recommended ja -> fr on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 3.1), MT hy-mt3-1.8b (chrF 54.2), TTS kittentts-2-mini (round-trip wer 5.6)
+#   estimated: 8.1 GB combined peak, RTF 0.20
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ja-fr.yaml
+source_language: ja
+target_language: fr
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: kittentts
+  params:
+    model: KittenML/kitten-tts-2-mini

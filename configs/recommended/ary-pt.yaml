@@ -1,0 +1,27 @@
+# Recommended ary -> pt on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-fihria-0.6b (cer 10.8), MT pivot:atlas-chat-2b>hy-mt3-1.8b (chrF 47.1), TTS kittentts-2-mini (round-trip wer 3.7)
+#   estimated: 13.2 GB combined peak, RTF 0.63
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ary-pt.yaml
+source_language: ary
+target_language: pt
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-0.6B
+    pass_language: false
+translator:
+  name: pivot
+  params:
+    pivot_language: en
+    first:
+      name: prompted_lm
+      params:
+        model: MBZUAI-Paris/Atlas-Chat-2B
+    second:
+      name: prompted_lm
+      params: {}
+tts:
+  name: kittentts
+  params:
+    model: KittenML/kitten-tts-2-mini

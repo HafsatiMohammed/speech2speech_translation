@@ -1,0 +1,20 @@
+# Recommended zh -> ru on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 13.6), MT hy-mt3-1.8b (chrF 48.5), TTS omnivoice (round-trip wer 8.4)
+#   estimated: 12.9 GB combined peak, RTF 0.38
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/zh-ru.yaml
+source_language: zh
+target_language: ru
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: omnivoice
+  params:
+    device: mps

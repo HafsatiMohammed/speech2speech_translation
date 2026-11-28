@@ -1,0 +1,19 @@
+# Recommended en -> es on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-parakeet-v3 (wer 9.7), MT translategemma-4b (chrF 58.1), TTS pocket-tts (round-trip wer 7.3)
+#   estimated: 14.2 GB combined peak, RTF 0.22
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/en-es.yaml
+source_language: en
+target_language: es
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/parakeet-tdt-0.6b-v3
+    pass_language: false
+translator:
+  name: translategemma
+  params: {}
+tts:
+  name: pocket_tts
+  params:
+    language: es

@@ -1,0 +1,19 @@
+# Recommended en -> fr on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-parakeet-v3 (wer 9.7), MT hy-mt3-1.8b (chrF 71.4), TTS kittentts-2-mini (round-trip wer 5.6)
+#   estimated: 9.4 GB combined peak, RTF 0.24
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/en-fr.yaml
+source_language: en
+target_language: fr
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/parakeet-tdt-0.6b-v3
+    pass_language: false
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: kittentts
+  params:
+    model: KittenML/kitten-tts-2-mini

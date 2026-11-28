@@ -1,0 +1,20 @@
+# Recommended zh -> fr on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 13.6), MT hy-mt3-1.8b (chrF 55.2), TTS kittentts-2-mini (round-trip wer 5.6)
+#   estimated: 8.1 GB combined peak, RTF 0.25
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/zh-fr.yaml
+source_language: zh
+target_language: fr
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: kittentts
+  params:
+    model: KittenML/kitten-tts-2-mini

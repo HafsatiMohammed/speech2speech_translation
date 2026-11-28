@@ -1,0 +1,20 @@
+# Recommended ary -> en on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-fihria-0.6b (cer 10.8), MT atlas-chat-2b (chrF 50.8), TTS phonon-31m (round-trip wer 3.6)
+#   estimated: 8.9 GB combined peak, RTF 0.21
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ary-en.yaml
+source_language: ary
+target_language: en
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-0.6B
+    pass_language: false
+translator:
+  name: prompted_lm
+  params:
+    model: MBZUAI-Paris/Atlas-Chat-2B
+tts:
+  name: phonon
+  params:
+    language: en

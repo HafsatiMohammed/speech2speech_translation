@@ -1,0 +1,19 @@
+# Recommended ary -> fr on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-fihria-0.6b (cer 10.8), MT nllb-600m (chrF 47.7), TTS kittentts-2-mini (round-trip wer 5.6)
+#   estimated: 7.0 GB combined peak, RTF 0.43
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ary-fr.yaml
+source_language: ary
+target_language: fr
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-0.6B
+    pass_language: false
+translator:
+  name: nllb
+  params: {}
+tts:
+  name: kittentts
+  params:
+    model: KittenML/kitten-tts-2-mini

@@ -1,0 +1,20 @@
+# Recommended ja -> ru on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 3.1), MT hy-mt3-1.8b (chrF 48.1), TTS omnivoice (round-trip wer 8.4)
+#   estimated: 12.9 GB combined peak, RTF 0.30
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ja-ru.yaml
+source_language: ja
+target_language: ru
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: omnivoice
+  params:
+    device: mps

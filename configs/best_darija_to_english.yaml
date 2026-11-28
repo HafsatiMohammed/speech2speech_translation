@@ -1,0 +1,16 @@
+source_language: ary
+target_language: en
+
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-1.7B   # verified: -0.6B. Use it if 1.7B is too slow
+    pass_language: false
+
+translator:
+  name: nllb
+  params:
+    model: facebook/nllb-200-distilled-600M    # check: same block as configs/darija_to_english.yaml
+
+tts:
+  name: kokoro                                # check: same block as configs/offline_whisper_kokoro.yaml

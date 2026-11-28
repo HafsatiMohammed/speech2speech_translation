@@ -1,0 +1,19 @@
+# Recommended pt -> en on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-parakeet-v3 (wer 11.0), MT hy-mt3-1.8b (chrF 71.3), TTS phonon-31m (round-trip wer 3.6)
+#   estimated: 9.1 GB combined peak, RTF 0.06
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/pt-en.yaml
+source_language: pt
+target_language: en
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/parakeet-tdt-0.6b-v3
+    pass_language: false
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: phonon
+  params:
+    language: en

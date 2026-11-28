@@ -1,0 +1,19 @@
+# Recommended ary -> zh on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-fihria-0.6b (cer 10.8), MT nllb-600m (chrF 17.9), TTS kokoro (round-trip cer 5.3)
+#   estimated: 11.2 GB combined peak, RTF 0.29
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ary-zh.yaml
+source_language: ary
+target_language: zh
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-0.6B
+    pass_language: false
+translator:
+  name: nllb
+  params: {}
+tts:
+  name: kokoro
+  params:
+    device: cpu

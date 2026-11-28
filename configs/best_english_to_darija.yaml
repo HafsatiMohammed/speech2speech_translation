@@ -1,0 +1,22 @@
+# configs/best_english_to_darija.yaml
+source_language: en
+target_language: ary
+
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs: {temperature: 0.0}
+
+translator:
+  name: marian
+  params:
+    model: atlasia/Terjman-Large-v2.0          # check: docs/translator-backends.md
+
+tts:
+  name: habibi
+  params:
+    checkpoint: Unified      # or Specialized (the MAR-only model, Apache-2.0)
+    dialect: MAR
+    reference_audio: sample.wav
+    reference_text: "التلفون ديالي طاح وتهرس لي l'écran"

@@ -1,0 +1,29 @@
+# Recommended ja -> ary on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 3.1), MT pivot:hy-mt3-1.8b>terjman-large (chrF 37.2), TTS omnivoice-clone-ary (round-trip cer 8.4)
+#   estimated: 14.3 GB combined peak, RTF 0.30
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ja-ary.yaml
+source_language: ja
+target_language: ary
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: pivot
+  params:
+    pivot_language: en
+    first:
+      name: prompted_lm
+      params: {}
+    second:
+      name: marian
+      params: {}
+tts:
+  name: omnivoice
+  params:
+    device: mps
+    reference_audio: sample.wav
+    reference_text: التلفون ديالي طاح وتهرس لي l'écran

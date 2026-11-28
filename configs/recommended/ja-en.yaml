@@ -1,0 +1,20 @@
+# Recommended ja -> en on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 3.1), MT hy-mt3-1.8b (chrF 58.7), TTS phonon-31m (round-trip wer 3.6)
+#   estimated: 7.7 GB combined peak, RTF 0.07
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/ja-en.yaml
+source_language: ja
+target_language: en
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: phonon
+  params:
+    language: en

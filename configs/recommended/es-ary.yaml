@@ -1,0 +1,28 @@
+# Recommended es -> ary on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-parakeet-v3 (wer 5.2), MT pivot:hy-mt3-1.8b>terjman-large (chrF 37.2), TTS omnivoice-clone-ary (round-trip cer 8.4)
+#   estimated: 15.5 GB combined peak, RTF 0.32
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/es-ary.yaml
+source_language: es
+target_language: ary
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/parakeet-tdt-0.6b-v3
+    pass_language: false
+translator:
+  name: pivot
+  params:
+    pivot_language: en
+    first:
+      name: prompted_lm
+      params: {}
+    second:
+      name: marian
+      params: {}
+tts:
+  name: omnivoice
+  params:
+    device: mps
+    reference_audio: sample.wav
+    reference_text: التلفون ديالي طاح وتهرس لي l'écran

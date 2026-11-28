@@ -1,0 +1,20 @@
+# Recommended zh -> it on this Mac (docs/benchmark-m1.md), chosen by
+# benchmarks/bench.py select from results/bench/. Environment: .venvs/bench
+#   ASR mlx-whisper-turbo (cer 13.6), MT hy-mt3-1.8b (chrF 51.9), TTS kokoro (round-trip wer 4.6)
+#   estimated: 11.9 GB combined peak, RTF 0.19
+#   .venvs/bench/bin/s2st run in.wav out.wav --config configs/recommended/zh-it.yaml
+source_language: zh
+target_language: it
+asr:
+  name: mlx_stt
+  params:
+    model: mlx-community/whisper-large-v3-turbo
+    generate_kwargs:
+      temperature: 0.0
+translator:
+  name: prompted_lm
+  params: {}
+tts:
+  name: kokoro
+  params:
+    device: cpu
