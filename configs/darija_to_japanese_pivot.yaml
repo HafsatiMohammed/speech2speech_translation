@@ -1,0 +1,32 @@
+# Darija speech -> Japanese text through an English pivot, on Apple Silicon.
+#   ASR:        fihrIA-ASR 0.6B through mlx-audio (Darija in Arabic script)
+#   translator: pivot: NLLB-200 600M for ary -> en, then Hy-MT3-1.8B for en -> ja
+#   TTS:        fake (Irodori-TTS speaks Japanese and is verified, but needs its own
+#               --no-deps installs; see docs/tts-backends.md to swap it in)
+# No model translates Darija to Japanese well directly: NLLB is the only one that
+# accepts the pair. See docs/translator-backends.md for the pivot vs direct numbers.
+#   python3.12 -m venv .venvs/darija-en && .venvs/darija-en/bin/pip install -e ".[mlx-stt,nllb,prompted-lm,kokoro]"
+#   export HF_HUB_CACHE="$PWD/.model-cache/huggingface"   # keep weights inside the repo
+#   .venvs/darija-en/bin/s2st run sample.wav out.wav --config configs/darija_to_japanese_pivot.yaml
+source_language: ary
+target_language: ja
+
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-0.6B
+    pass_language: false   # let the model detect; "ary" is not a language it can be forced to
+
+translator:
+  name: pivot
+  params:
+    pivot_language: en
+    first:                 # ary -> en
+      name: nllb
+      params: {model: facebook/nllb-200-distilled-600M, device: mps}
+    second:                # en -> ja
+      name: prompted_lm
+      params: {model: tencent/Hy-MT3-1.8B, device: mps}
+
+tts:
+  name: fake

@@ -1,0 +1,31 @@
+# Darija speech -> English speech, every stage a real model, on Apple Silicon.
+#   ASR:        fihrIA-ASR 0.6B through mlx-audio (Darija in Arabic script)
+#   translator: NLLB-200 distilled 600M, ary -> en (CC-BY-NC-4.0, non-commercial)
+#   TTS:        Kokoro-82M, English
+# Atlas-Chat-2B scored the same on FLORES+ ary -> en (chrF 48.2 vs 47.8) at 2.6x the
+# latency; swap it in with: translator: {name: prompted_lm, params: {model: MBZUAI-Paris/Atlas-Chat-2B}}
+# Ran end to end on sample.wav. The extras share one environment (Transformers 5.x):
+#   python3.12 -m venv .venvs/darija-en && .venvs/darija-en/bin/pip install -e ".[mlx-stt,nllb,prompted-lm,kokoro]"
+#   export HF_HUB_CACHE="$PWD/.model-cache/huggingface"   # keep weights inside the repo
+#   .venvs/darija-en/bin/s2st run sample.wav out.wav --config configs/darija_to_english.yaml
+source_language: ary
+target_language: fr
+
+asr:
+  name: mlx_stt
+  params:
+    model: fihriaLab/fihrIA-ASR-0.6B
+    pass_language: false   # let the model detect; "ary" is not a language it can be forced to
+
+translator:
+  name: nllb
+  params:
+    model: facebook/nllb-200-distilled-600M
+    device: mps
+
+tts:
+  name: kokoro
+  params:
+    voice: af_heart
+    speed: 1.0
+    device: cpu
