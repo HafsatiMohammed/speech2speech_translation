@@ -1,0 +1,22 @@
+# Streaming with no models: tone speech in, tone bursts out (see backends/fake.py).
+#   s2st stream --config configs/fake_streaming.yaml --input tones.wav --vad energy
+# fake_tones decodes the synthetic "tone speech" written by
+# `python -m benchmarks.streaming_bench make-tones`; rtf makes it as slow as you like.
+source_language: fr
+target_language: en
+
+asr:
+  name: fake_tones
+  params:
+    rtf: 0.05
+
+translator:
+  name: fake
+  params:
+    seconds_per_word: 0.005
+
+tts:
+  name: fake
+  params:
+    sample_rate: 24000
+    rtf: 0.02
