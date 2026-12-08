@@ -165,7 +165,10 @@ def test_silero_detects_real_speech_and_ignores_silence() -> None:
     vad = _silero()
     from s2st.audio import load_audio, resample
 
-    speech = resample(load_audio(ROOT / "data/test_audio/en/1510.wav"), 16_000).samples
+    path = ROOT / "data/test_audio/en/1510.wav"
+    if not path.exists():
+        pytest.skip("test audio not downloaded (scripts/get_test_audio.py)")
+    speech = resample(load_audio(path), 16_000).samples
     probs = [vad(speech[i : i + 512]) for i in range(0, len(speech) - 512, 512)]
     assert max(probs) > 0.9 and np.mean(np.array(probs) > 0.5) > 0.5
     vad.reset()
